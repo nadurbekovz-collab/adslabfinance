@@ -39,6 +39,8 @@
     $('gcss').remove(); $('gate').remove();
     if (A.css) { var st = document.createElement('style'); st.textContent = A.css; document.head.appendChild(st); }
     document.body.insertAdjacentHTML('afterbegin', A.html);
+    // Пара логотипов: приложение × AdsLAB
+    { const g = document.querySelector('.brand img'); if (g) { const m = g.cloneNode(); m.src = 'fin2-192.png'; m.alt = ''; const x = document.createElement('i'); x.textContent = '×'; x.setAttribute('aria-hidden', 'true'); x.style.cssText = 'font:400 18px/1 system-ui,sans-serif;opacity:.6;font-style:normal;margin:0 -4px'; g.before(m, x); [m, g].forEach((e) => { e.style.cssText = 'width:36px;height:36px;border-radius:10px'; }); const t = document.querySelector('.brand b'); if (t) { t.textContent = 'Финансы'; t.parentElement.style.flexBasis = '100%'; t.parentElement.parentElement.style.flexWrap = 'wrap'; } } }
     for (var i = 0; i < A.js.length; i++) await script(A.js[i]);
     // Настройки и доступ: кнопку видит только владелец. Сбой здесь не мешает приложению.
     if (window.AdsAccess) window.AdsAccess({ url: c.supa, key: c.key, token: token, place: function (b) { var h = $('refresh'); if (h) h.insertAdjacentElement('afterend', b); } }).catch(console.error);
